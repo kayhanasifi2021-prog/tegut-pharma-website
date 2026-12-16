@@ -1,0 +1,93 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: products
+    label: Products | محصولات
+    type: file
+    path: data/products.json
+    list: true
+    fields:
+      - name: name_fa
+        label: نام محصول (دری)
+        type: string
+        required: true
+      - name: name_ps
+        label: د محصول نوم (پښتو)
+        type: string
+      - name: name_en
+        label: Product name (English)
+        type: string
+      - name: category_fa
+        label: دسته‌بندی (دری)
+        type: string
+      - name: category_ps
+        label: کټګوري (پښتو)
+        type: string
+      - name: category_en
+        label: Category (English)
+        type: string
+      - name: description_fa
+        label: توضیحات محصول (دری)
+        type: text
+      - name: description_ps
+        label: د محصول معلومات (پښتو)
+        type: text
+      - name: description_en
+        label: Product description (English)
+        type: text
+      - name: image
+        label: تصویر محصول
+        type: image
+      - name: brochure
+        label: بروشور یا فایل محصول (PDF)
+        type: file
+        options:
+          extensions: [pdf]
+
+  - name: company_settings
+    label: Company information | معلومات شرکت
+    type: file
+    path: data/settings.json
+    fields:
+      - name: companyName
+        label: نام رسمی شرکت
+        type: string
+      - name: brandName
+        label: نام تجاری انگلیسی
+        type: string
+      - name: tagline
+        label: شعار شرکت
+        type: string
+      - name: phone1
+        label: شماره تماس اول
+        type: string
+      - name: phone2
+        label: شماره تماس دوم
+        type: string
+      - name: email
+        label: ایمیل شرکت
+        type: string
+      - name: officeAddress
+        label: آدرس دفتر مرکزی
+        type: text
+      - name: factoryAddress
+        label: آدرس فابریکه
+        type: text
+      - name: aboutFa
+        label: معرفی شرکت (دری)
+        type: text
+      - name: aboutPs
+        label: د شرکت پېژندنه (پښتو)
+        type: text
+      - name: aboutEn
+        label: Company introduction (English)
+        type: text
+
+settings:
+  content:
+    merge: true
+  commit:
+    templates:
+      update: 'Update {path}'
